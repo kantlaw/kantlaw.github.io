@@ -1,0 +1,117 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ================================================================
+   Kan — estética terminal sobria, acento morado/azul (modo oscuro)
+   ================================================================ */
+
+$kan-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'SFMono-Regular',
+  Menlo, monospace;
+
+:root[data-mode='dark'] {
+  --kan-accent: #a78bfa;      /* violeta */
+  --kan-accent-2: #7aa2f7;    /* azul */
+  --kan-accent-dim: #3b2f63;
+
+  /* Fondo y texto */
+  --main-bg: #0d0e14;
+  --main-border-color: #1e2030;
+  --text-color: #b8bac8;
+  --text-muted-color: #7c7f93;
+  --heading-color: #e4e4ef;
+  --label-color: #9da0b5;
+
+  /* Enlaces */
+  --link-color: var(--kan-accent);
+  --link-underline-color: var(--kan-accent-dim);
+
+  /* Barra lateral y superior */
+  --sidebar-bg: #0a0b10;
+  --sidebar-border-color: #1a1c28;
+  --sidebar-muted-color: #6c6f85;
+  --sidebar-active-color: var(--kan-accent);
+  --sidebar-hover-bg: #151724;
+  --sidebar-btn-bg: #121420;
+  --site-title-color: #e4e4ef;
+  --site-subtitle-color: #7c7f93;
+  --topbar-bg: rgb(13 14 20 / 75%);
+
+  /* Tarjetas, citas, etiquetas */
+  --card-bg: #11131c;
+  --card-hover-bg: #151827;
+  --card-header-bg: #161927;
+  --blockquote-border-color: var(--kan-accent-dim);
+  --tag-hover: #1b1e2e;
+  --toc-highlight: var(--kan-accent);
+  --checkbox-checked-color: var(--kan-accent);
+  --timeline-node-bg: var(--kan-accent-dim);
+
+  /* Código */
+  --highlight-bg-color: #090a0f;
+  --code-header-text-color: #9da0b5;
+  --inline-code-bg: #1a1c2b;
+  --code-color: #c3b5fd;
+  --filepath-text-color: var(--kan-accent-2);
+}
+
+/* Tipografía monoespaciada en títulos y metadatos: look de terminal */
+h1, h2, h3, h4, h5,
+#sidebar .site-title,
+#sidebar .site-subtitle,
+.post-meta,
+#toc-wrapper,
+.post-tail-wrapper {
+  font-family: $kan-mono;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.01em;
+}
+
+/* Prompt "$" delante de los H2 de los posts */
+.content h2::before {
+  content: '$ ';
+  color: var(--kan-accent-2);
+}
+
+/* Título del sitio con cursor parpadeante */
+#sidebar .site-title::after {
+  content: '_';
+  color: var(--kan-accent);
+  animation: kan-blink 1.1s steps(1) infinite;
+}
+
+@keyframes kan-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar .site-title::after { animation: none; }
+}
+
+/* Bloques de código: borde fino con acento */
+div[class^='language-'],
+div.highlighter-rouge {
+  border: 1px solid var(--main-border-color);
+  border-left: 2px solid var(--kan-accent-dim);
+}
+
+code, pre, kbd {
+  font-family: $kan-mono;
+}
+
+/* Selección de texto */
+::selection {
+  background: rgb(167 139 250 / 30%);
+}

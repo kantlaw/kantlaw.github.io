@@ -1,0 +1,22 @@
+# Iconos de contacto de la parte inferior de la barra lateral.
+# Iconos: https://fontawesome.com/icons (versión free)
+
+- type: github # usa github.username de _config.yml
+  icon: "fab fa-github"
+
+- type: hackthebox
+  icon: "fas fa-cube" # Font Awesome no tiene logo de HTB
+  url: "https://profile.hackthebox.com/profile/019c78d5-e74a-736a-ae95-07c767ac44c1"
+
+# - type: tryhackme
+#   icon: "fas fa-flag"
+#   url: "https://tryhackme.com/p/TU-USUARIO"
+
+# Solo si rellenas social.email en _config.yml
+# - type: email
+#   icon: "fas fa-envelope"
+#   noblank: true
+
+- type: rss
+  icon: "fas fa-rss"
+  noblank: true

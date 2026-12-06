@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" font-family="Consolas, monospace" font-size="14">
+  <rect width="640" height="200" rx="8" fill="#090a0f" stroke="#3b2f63"/>
+  <circle cx="20" cy="18" r="5" fill="#f7768e"/><circle cx="38" cy="18" r="5" fill="#e0af68"/><circle cx="56" cy="18" r="5" fill="#9ece6a"/>
+  <text x="20" y="56" fill="#7aa2f7">kan@kali:~$ <tspan fill="#e4e4ef">nmap -sCV 10.10.11.10</tspan></text>
+  <text x="20" y="86" fill="#a78bfa">PORT   STATE SERVICE VERSION</text>
+  <text x="20" y="110" fill="#b8bac8">22/tcp open  ssh     OpenSSH 8.9p1</text>
+  <text x="20" y="134" fill="#b8bac8">80/tcp open  http    nginx 1.18.0</text>
+  <text x="20" y="170" fill="#7c7f93">Nmap done: 1 IP address (1 host up)</text>
+</svg>
