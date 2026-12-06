@@ -6,7 +6,7 @@ order: 4
 
 ```console
 kan@blog:~$ whoami
-Ricky — alias Kan. Estudiante de ciberseguridad con foco en red team y pentesting.
+Kan. Estudiante de ciberseguridad con foco en red team y pentesting.
 ```
 
 Aquí publico **writeups** de máquinas de Hack The Box y TryHackMe, **cheatsheets** que uso

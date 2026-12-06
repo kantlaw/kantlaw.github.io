@@ -13,59 +13,128 @@
 ';
 
 /* ================================================================
-   Kan — estética terminal sobria, acento morado/azul (modo oscuro)
+   Kan — estética terminal sobria, acento violeta/azul (modo oscuro)
+
+   Criterios:
+   - Fondo gris muy oscuro, no negro puro (menos fatiga visual).
+   - Todo el texto ≥ 4.5:1 de contraste (WCAG AA); el cuerpo ≈ 11.7:1.
+   - Acentos desaturados: el violeta/azul chillón vibra sobre fondo oscuro.
+   - Enlaces subrayados: no dependen solo del color.
+   - Chirpy 7.6 marca el tema con el atributo data-bs-theme.
    ================================================================ */
 
 $kan-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'SFMono-Regular',
   Menlo, monospace;
+$dark: ":root[data-bs-theme='dark']";
 
-:root[data-mode='dark'] {
-  --kan-accent: #a78bfa;      /* violeta */
-  --kan-accent-2: #7aa2f7;    /* azul */
-  --kan-accent-dim: #3b2f63;
+#{$dark} {
+  /* Paleta */
+  --kan-accent: #b7a4fb;      /* violeta  · 8.3:1 */
+  --kan-accent-2: #8fb0ff;    /* azul     · 8.4:1 */
+  --kan-accent-dim: #4a3f7a;
+  --kan-green: #a6d189;
+  --kan-yellow: #e5c890;
+  --kan-red: #e78284;
 
   /* Fondo y texto */
-  --main-bg: #0d0e14;
-  --main-border-color: #1e2030;
-  --text-color: #b8bac8;
-  --text-muted-color: #7c7f93;
-  --heading-color: #e4e4ef;
-  --label-color: #9da0b5;
+  --main-bg: #15161d;
+  --main-border-color: #262838;
+  --text-color: #cdd0dc;            /* 11.7:1 */
+  --text-muted-color: #9a9eb4;      /*  6.8:1 */
+  --text-muted-highlight-color: #c3c6d6;
+  --heading-color: #eceef6;
+  --label-color: #a9adc2;
+  --blockquote-text-color: #a9adc2;
 
   /* Enlaces */
   --link-color: var(--kan-accent);
-  --link-underline-color: var(--kan-accent-dim);
+  --link-underline-color: #6a5ca8;
 
   /* Barra lateral y superior */
-  --sidebar-bg: #0a0b10;
-  --sidebar-border-color: #1a1c28;
-  --sidebar-muted-color: #6c6f85;
-  --sidebar-active-color: var(--kan-accent);
-  --sidebar-hover-bg: #151724;
-  --sidebar-btn-bg: #121420;
-  --site-title-color: #e4e4ef;
-  --site-subtitle-color: #7c7f93;
-  --topbar-bg: rgb(13 14 20 / 75%);
+  --sidebar-bg: #101117;
+  --sidebar-border-color: #1e2030;
+  --sidebar-muted-color: #9196ad;   /* 6.4:1 (antes 4.0:1) */
+  --sidebar-active-color: #c9bbff;
+  --sidebar-hover-bg: #1a1c28;
+  --sidebar-btn-bg: #181a24;
+  --sidebar-btn-color: #9196ad;
+  --site-title-color: #eceef6;
+  --site-subtitle-color: #9a9eb4;
+  --topbar-bg: rgb(21 22 29 / 82%);
+  --avatar-border-color: var(--kan-accent-dim);
 
-  /* Tarjetas, citas, etiquetas */
-  --card-bg: #11131c;
-  --card-hover-bg: #151827;
-  --card-header-bg: #161927;
+  /* Tarjetas, citas, etiquetas, tablas */
+  --card-bg: #1a1c25;
+  --card-hover-bg: #1f2130;
+  --card-header-bg: #1e2030;
+  --card-shadow: 0 0 0 1px #262838;
   --blockquote-border-color: var(--kan-accent-dim);
-  --tag-hover: #1b1e2e;
+  --tag-border: #2e3146;
+  --tag-hover: #23263a;
   --toc-highlight: var(--kan-accent);
   --checkbox-checked-color: var(--kan-accent);
   --timeline-node-bg: var(--kan-accent-dim);
+  --timeline-color: #262838;
+  --tb-odd-bg: #1a1c25;
+  --tb-even-bg: #15161d;
+  --tb-border-color: #262838;
+  --footnote-target-bg: #2b2547;
+  --btn-share-color: #9a9eb4;
+  --btn-share-hover-color: var(--kan-accent);
+
+  /* Callouts (prompts): fondo sutil + borde de color */
+  --prompt-text-color: #d5d7e0;
+  --prompt-info-bg: #1b2236;
+  --prompt-info-icon-color: var(--kan-accent-2);
+  --prompt-tip-bg: #1b2a22;
+  --prompt-tip-icon-color: var(--kan-green);
+  --prompt-warning-bg: #2c2618;
+  --prompt-warning-icon-color: var(--kan-yellow);
+  --prompt-danger-bg: #301c20;
+  --prompt-danger-icon-color: var(--kan-red);
 
   /* Código */
-  --highlight-bg-color: #090a0f;
-  --code-header-text-color: #9da0b5;
-  --inline-code-bg: #1a1c2b;
-  --code-color: #c3b5fd;
+  --highlight-bg-color: #0f1016;
+  --highlighter-rouge-color: #d3d6e2;
+  --highlight-lineno-color: #5c6078;
+  --inline-code-bg: #22243a;
+  --code-color: #d4c6ff;
+  --code-header-text-color: #9a9eb4;
+  --code-header-muted-color: #2e3146;
+  --code-header-icon-color: #6c7088;
   --filepath-text-color: var(--kan-accent-2);
+  --kbd-bg-color: #22243a;
+  --kbd-text-color: #e2e4ee;
+  --kbd-wrap-color: #3a3d55;
+
+  /* Resaltado de sintaxis — paleta suave tipo One Dark/Catppuccin.
+     Todos los tokens ≥ 5.7:1 sobre el fondo del código. */
+  .highlight .c, .highlight .ch, .highlight .cd, .highlight .cm,
+  .highlight .cpf, .highlight .c1, .highlight .cs { color: #878ca6; font-style: italic; }
+  .highlight .k, .highlight .kn, .highlight .kp, .highlight .kr,
+  .highlight .kv, .highlight .kd { color: #c6a8f5; }
+  .highlight .kc, .highlight .no, .highlight .bp { color: var(--kan-yellow); }
+  .highlight .kt, .highlight .nc, .highlight .nn { color: var(--kan-yellow); }
+  .highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd,
+  .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1,
+  .highlight .sa, .highlight .ss { color: var(--kan-green); }
+  .highlight .si, .highlight .se, .highlight .sr { color: #99d1db; }
+  .highlight .m, .highlight .mb, .highlight .mf, .highlight .mh,
+  .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx { color: #ef9f76; }
+  .highlight .nf, .highlight .fm, .highlight .nb, .highlight .na { color: #8caaee; }
+  .highlight .nv, .highlight .vi, .highlight .vg, .highlight .vc { color: #f2b8d8; }
+  .highlight .o, .highlight .ow, .highlight .p, .highlight .pi { color: #99d1db; }
+  .highlight .nt { color: #c6a8f5; }
+  .highlight .gp { color: var(--kan-accent-2); font-weight: 600; user-select: none; }
+  .highlight .go { color: #a9adc2; }
+  .highlight .gi { color: var(--kan-green); background: rgb(166 209 137 / 8%); }
+  .highlight .gd { color: var(--kan-red); background: rgb(231 130 132 / 8%); }
+  .highlight .gh, .highlight .gu { color: var(--kan-accent-2); font-weight: 600; }
+  .highlight .err { color: var(--kan-red); background: none; }
 }
 
-/* Tipografía monoespaciada en títulos y metadatos: look de terminal */
+/* ---------- Tipografía ---------- */
+
 h1, h2, h3, h4, h5,
 #sidebar .site-title,
 #sidebar .site-subtitle,
@@ -79,39 +148,161 @@ h1, h2, h3 {
   letter-spacing: -0.01em;
 }
 
-/* Prompt "$" delante de los H2 de los posts */
-.content h2::before {
-  content: '$ ';
-  color: var(--kan-accent-2);
+/* Cuerpo del post algo más aireado: mejor para leer writeups largos */
+.content {
+  line-height: 1.8;
+
+  p, li {
+    font-size: 1.05rem;
+  }
+
+  h2 {
+    margin-top: 2.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--main-border-color);
+  }
+
+  /* Prompt "$" delante de cada sección */
+  h2::before {
+    content: '$ ';
+    color: var(--kan-accent-2);
+  }
+
+  h3::before {
+    content: '› ';
+    color: var(--kan-accent);
+  }
+
+  /* Enlaces subrayados (accesibles sin depender del color) */
+  p a, li a, td a {
+    border-bottom: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--link-underline-color);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    &:hover {
+      text-decoration-color: var(--link-color);
+    }
+  }
+
+  /* Capturas de pantalla: marco fino para separarlas del fondo */
+  img {
+    border: 1px solid var(--main-border-color);
+    border-radius: 8px;
+  }
+
+  /* Tablas (resumen y remediación) */
+  table {
+    font-size: 0.95rem;
+
+    th {
+      font-family: $kan-mono;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--kan-accent);
+    }
+  }
 }
 
-/* Título del sitio con cursor parpadeante */
-#sidebar .site-title::after {
-  content: '_';
-  color: var(--kan-accent);
-  animation: kan-blink 1.1s steps(1) infinite;
+/* ---------- Callouts ---------- */
+
+blockquote[class^='prompt-'] {
+  border-left: 3px solid var(--prompt-color, var(--kan-accent));
+  border-radius: 8px;
+
+  > p:first-child > strong:only-child {
+    font-family: $kan-mono;
+    color: var(--prompt-color);
+  }
 }
 
-@keyframes kan-blink {
-  50% { opacity: 0; }
+blockquote.prompt-info    { --prompt-color: var(--prompt-info-icon-color); }
+blockquote.prompt-tip     { --prompt-color: var(--prompt-tip-icon-color); }
+blockquote.prompt-warning { --prompt-color: var(--prompt-warning-icon-color); }
+blockquote.prompt-danger  { --prompt-color: var(--prompt-danger-icon-color); }
+
+/* ---------- Código ---------- */
+
+code, pre, kbd {
+  font-family: $kan-mono;
+  font-variant-ligatures: none; /* que "->", "!=", "==" se vean tal cual en comandos */
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #sidebar .site-title::after { animation: none; }
-}
-
-/* Bloques de código: borde fino con acento */
 div[class^='language-'],
 div.highlighter-rouge {
   border: 1px solid var(--main-border-color);
   border-left: 2px solid var(--kan-accent-dim);
 }
 
-code, pre, kbd {
-  font-family: $kan-mono;
+/* ---------- Barra lateral ---------- */
+
+#sidebar .site-title::after {
+  content: '_';
+  color: var(--kan-accent);
+  animation: kan-blink 1.2s steps(1) infinite;
 }
 
-/* Selección de texto */
+@keyframes kan-blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Portada: tarjetas de posts ---------- */
+
+#post-list .card-wrapper {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px var(--kan-accent-dim);
+  }
+
+  .card-title {
+    font-family: $kan-mono;
+  }
+}
+
+/* ---------- Accesibilidad ---------- */
+
+/* Anillo de foco visible al navegar con teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--kan-accent-2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 ::selection {
-  background: rgb(167 139 250 / 30%);
+  background: rgb(183 164 251 / 30%);
+  color: #fff;
+}
+
+/* ---------- Barra de progreso de lectura (solo CSS) ----------
+   Usa scroll-driven animations; los navegadores que no lo soporten
+   simplemente no la muestran. */
+@supports (animation-timeline: scroll()) {
+  body:has(.content)::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 1100;
+    background: linear-gradient(90deg, var(--kan-accent), var(--kan-accent-2));
+    transform-origin: 0 50%;
+    animation: kan-progress linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes kan-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar .site-title::after { animation: none; }
+  #post-list .card-wrapper { transition: none; }
 }
