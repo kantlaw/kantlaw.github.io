@@ -4,6 +4,9 @@ date: 2026-12-15 14:30:00 -0500
 categories: [Writeups, HTB]
 tags: [htb, linux, redis, ssh, john, password-reuse, webmin, metasploit, cve-2019-12840, privesc]
 description: "Redis sin autenticación para escribir una clave SSH, una clave privada cifrada olvidada en /opt, reutilización de contraseñas y el RCE de Package Updates de Webmin 1.910 para llegar a root."
+image:
+  path: banner.png
+  alt: "Postman — Hack The Box"
 ---
 
 ## Resumen
