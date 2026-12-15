@@ -306,3 +306,12 @@ input:focus-visible,
   #sidebar .site-title::after { animation: none; }
   #post-list .card-wrapper { transition: none; }
 }
+
+/* Logo de la máquina, pequeño, al lado del título en la portada */
+#post-list .card-title .post-logo {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: center / contain no-repeat;
+}
