@@ -6,6 +6,7 @@ date: 2026-12-05 20:00:00 -0500
 categories: [Writeups, HTB]            # o [Writeups, TryHackMe]
 tags: [htb, windows, ad, privesc]      # plataforma + SO + técnicas (en minúsculas)
 description: "Resumen de una línea que aparece en la portada y en buscadores."
+# logo: logo.png                         # logo pequeño junto al título en la portada (assets/img/<slug>/logo.png)
 # image:                               # banner opcional (si lo activas, el archivo debe existir)
 #   path: banner.png                   # assets/img/<slug>/banner.png
 #   alt: "NombreMáquina — Hack The Box"
